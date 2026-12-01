@@ -1,0 +1,83 @@
+# HTML - Remove JavaScript and fix images.txt
+# Custom rules, applied in the order listed here.
+#
+# Rule types:
+#   REMOVE   deletes everything from the START text through the END text, every time START appears.
+#   ELEMENT  deletes a whole element: from an opening tag that begins with the START text through that
+#            element's own closing tag. Tags nested inside it are counted, so they don't end it early.
+#   REPLACE  swaps every copy of the OLD text for the NEW text. Leave NEW= empty to delete OLD.
+#   VIDEO    replaces everything inside the element found by START with a plain HTML5 video player,
+#            built from the player inside it. The element's own opening and closing tags stay.
+#
+# Several START= lines (or END= or OLD= lines) match pieces that follow each other with nothing but
+# spaces or line breaks between them. ELEMENT and VIDEO work on the element opened by the first START=
+# line. Several NEW= lines are written out as separate lines.
+#
+# URL= limits a rule to pages saved from matching addresses. Add one URL= line per address.
+# * matches any run of characters and ? matches exactly one. Upper and lower case are ignored.
+# The pattern must cover the whole address, so end it with * to cover a whole site.
+# A rule with no URL= line applies to every page. A page whose address can't be found skips every
+# rule that has a URL= line.
+#
+# RUN= picks the stages a rule runs in, separated by commas, in any mix:
+#   BROWSING  the live page while browsing (planned userscript)
+#   SAVING    the page at SingleFile's save (planned userscript)
+#   SAVED     the batch file's first pass, on the page as SingleFile wrote it
+#   CLEANED   the batch file's last pass before pretty-printing, on the cleaned page
+# A rule with no RUN= line runs at every stage.
+#
+# START, END and OLD must match the page exactly, including upper and lower case. Each value is one
+# line, everything after the first =. Lines starting with # are comments. A blank line ends a rule.
+
+REMOVE
+START=<style id="ext10">
+END=</style>
+
+REMOVE
+START=<button id="tm-save-all-imgs-btn"
+END=</button>
+
+REMOVE
+START=<div><template shadowrootmode="closed"><style>:host{all:initial!important;}
+END=</template></div>
+
+# ---- Cisco U course pages ----
+
+ELEMENT
+URL=https://ondemandelearning.cisco.com/*
+START=<li class="absolute text-sm">
+
+ELEMENT
+URL=https://ondemandelearning.cisco.com/*
+START=<ul class="order-3 hidden basis-full
+
+ELEMENT
+URL=https://ondemandelearning.cisco.com/*
+START=<div class="order-2 ml-auto flex
+
+ELEMENT
+URL=https://ondemandelearning.cisco.com/*
+START=<div class="bg-black-medium text-white-xlight flex
+
+ELEMENT
+URL=https://ondemandelearning.cisco.com/*
+START=<ul class="grid grid-cols-[repeat(auto-fit,minmax(120px,1fr))_224px]
+
+ELEMENT
+URL=https://ondemandelearning.cisco.com/*
+START=<div id=onetrust-consent-sdk
+
+ELEMENT
+URL=https://ondemandelearning.cisco.com/*
+START=<div class="absolute top-0 right-0 z-20 max-h-full overflow-x-hidden overflow-y-auto pt-4">
+
+ELEMENT
+URL=https://ondemandelearning.cisco.com/*
+START=<div class=overflow-hidden>
+START=<div id=ember84 class="ember-view animated-container">
+
+VIDEO
+RUN=SAVED, CLEANED
+URL=https://ondemandelearning.cisco.com/*
+START=<div>
+START=<div id=vjs_video_
